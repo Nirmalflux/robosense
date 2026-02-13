@@ -75,10 +75,10 @@ inline sensor_msgs::PointCloud2 toRosMsg(const LidarPointCloudMsg& rs_msg, const
   offset = addPointField(ros_msg, "x", 1, sensor_msgs::PointField::FLOAT32, offset);
   offset = addPointField(ros_msg, "y", 1, sensor_msgs::PointField::FLOAT32, offset);
   offset = addPointField(ros_msg, "z", 1, sensor_msgs::PointField::FLOAT32, offset);
-  offset = addPointField(ros_msg, "intensity", 1, sensor_msgs::PointField::UINT8, offset);
+  offset = addPointField(ros_msg, "intensity", 1, sensor_msgs::PointField::FLOAT32, offset);
 #if defined(POINT_TYPE_XYZIRT) || defined(POINT_TYPE_XYZIRTF)
   offset = addPointField(ros_msg, "ring", 1, sensor_msgs::PointField::UINT16, offset);
-  offset = addPointField(ros_msg, "timestamp", 1, sensor_msgs::PointField::FLOAT64, offset);
+  offset = addPointField(ros_msg, "time", 1, sensor_msgs::PointField::FLOAT32 , offset);
 #endif
 
 #if defined(POINT_TYPE_XYZIF) || defined(POINT_TYPE_XYZIRTF) 
@@ -97,11 +97,11 @@ inline sensor_msgs::PointCloud2 toRosMsg(const LidarPointCloudMsg& rs_msg, const
   sensor_msgs::PointCloud2Iterator<float> iter_x_(ros_msg, "x");
   sensor_msgs::PointCloud2Iterator<float> iter_y_(ros_msg, "y");
   sensor_msgs::PointCloud2Iterator<float> iter_z_(ros_msg, "z");
-  sensor_msgs::PointCloud2Iterator<uint8_t> iter_intensity_(ros_msg, "intensity");
+  sensor_msgs::PointCloud2Iterator<float> iter_intensity_(ros_msg, "intensity");
 
 #if defined(POINT_TYPE_XYZIRT) || defined(POINT_TYPE_XYZIRTF)
   sensor_msgs::PointCloud2Iterator<uint16_t> iter_ring_(ros_msg, "ring");
-  sensor_msgs::PointCloud2Iterator<double> iter_timestamp_(ros_msg, "timestamp");
+  sensor_msgs::PointCloud2Iterator<float> iter_timestamp_(ros_msg, "time");
 #endif
 
 #if defined(POINT_TYPE_XYZIF) || defined(POINT_TYPE_XYZIRTF) 
@@ -115,11 +115,11 @@ inline sensor_msgs::PointCloud2 toRosMsg(const LidarPointCloudMsg& rs_msg, const
       for (size_t j = 0; j < rs_msg.width; j++)
       {
         const LidarPointCloudMsg::PointT& point = rs_msg.points[i + j * rs_msg.height];
-        uint8_t intensity_u8 = point.intensity;
+
         *iter_x_ = point.x;
         *iter_y_ = point.y;
         *iter_z_ = point.z;
-        *iter_intensity_ = intensity_u8;
+        *iter_intensity_ = point.intensity;
 
         ++iter_x_;
         ++iter_y_;
@@ -148,12 +148,10 @@ inline sensor_msgs::PointCloud2 toRosMsg(const LidarPointCloudMsg& rs_msg, const
     {
       const LidarPointCloudMsg::PointT& point = rs_msg.points[i];
 
-      uint8_t intensity_u8 = point.intensity;
-
       *iter_x_ = point.x;
       *iter_y_ = point.y;
       *iter_z_ = point.z;
-      *iter_intensity_ = intensity_u8;
+      *iter_intensity_ = point.intensity;
 
       ++iter_x_;
       ++iter_y_;
@@ -306,7 +304,7 @@ inline sensor_msgs::msg::PointCloud2 toRosMsg(const LidarPointCloudMsg& rs_msg, 
   offset = addPointField(ros_msg, "x", 1, sensor_msgs::msg::PointField::FLOAT32, offset);
   offset = addPointField(ros_msg, "y", 1, sensor_msgs::msg::PointField::FLOAT32, offset);
   offset = addPointField(ros_msg, "z", 1, sensor_msgs::msg::PointField::FLOAT32, offset);
-  offset = addPointField(ros_msg, "intensity", 1, sensor_msgs::msg::PointField::UINT8, offset);
+  offset = addPointField(ros_msg, "intensity", 1, sensor_msgs::msg::PointField::FLOAT32, offset);
 
 #if defined(POINT_TYPE_XYZIRT) || defined(POINT_TYPE_XYZIRTF)
   offset = addPointField(ros_msg, "ring", 1, sensor_msgs::msg::PointField::UINT16, offset);
@@ -329,7 +327,7 @@ inline sensor_msgs::msg::PointCloud2 toRosMsg(const LidarPointCloudMsg& rs_msg, 
   sensor_msgs::PointCloud2Iterator<float> iter_x_(ros_msg, "x");
   sensor_msgs::PointCloud2Iterator<float> iter_y_(ros_msg, "y");
   sensor_msgs::PointCloud2Iterator<float> iter_z_(ros_msg, "z");
-  sensor_msgs::PointCloud2Iterator<uint8_t> iter_intensity_(ros_msg, "intensity");
+  sensor_msgs::PointCloud2Iterator<float> iter_intensity_(ros_msg, "intensity");
 #if defined(POINT_TYPE_XYZIRT) || defined(POINT_TYPE_XYZIRTF)
   sensor_msgs::PointCloud2Iterator<uint16_t> iter_ring_(ros_msg, "ring");
   sensor_msgs::PointCloud2Iterator<double> iter_timestamp_(ros_msg, "timestamp");
@@ -346,11 +344,11 @@ inline sensor_msgs::msg::PointCloud2 toRosMsg(const LidarPointCloudMsg& rs_msg, 
       for (size_t j = 0; j < rs_msg.width; j++)
       {
         const LidarPointCloudMsg::PointT& point = rs_msg.points[i + j * rs_msg.height];
-        uint8_t intensity_u8 = point.intensity;
+
         *iter_x_ = point.x;
         *iter_y_ = point.y;
         *iter_z_ = point.z;
-        *iter_intensity_ = intensity_u8;
+        *iter_intensity_ = point.intensity;
 
         ++iter_x_;
         ++iter_y_;
@@ -378,11 +376,11 @@ inline sensor_msgs::msg::PointCloud2 toRosMsg(const LidarPointCloudMsg& rs_msg, 
     for (size_t i = 0; i < rs_msg.points.size(); i++)
     {
       const LidarPointCloudMsg::PointT& point = rs_msg.points[i];
-      uint8_t intensity_u8 = point.intensity;
+
       *iter_x_ = point.x;
       *iter_y_ = point.y;
       *iter_z_ = point.z;
-      *iter_intensity_ = intensity_u8;
+      *iter_intensity_ = point.intensity;
 
       ++iter_x_;
       ++iter_y_;
